@@ -3,3 +3,6 @@ dist
 .vite
 *.local
 *.log
+ 
+# local server log 
+dev-server.log 
