@@ -42,6 +42,26 @@ const CloseIcon = () => (
   </svg>
 )
 
+const SunIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className="brand-sun">
+    <circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none" />
+    <path d="M12 2.5v2.5M12 19v2.5M4.5 12H2M22 12h-2.5M5.6 5.6 7.7 7.7M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3 5.6 18.4" />
+  </svg>
+)
+
+const CalendarIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M8 3v4M16 3v4M3 10h18" />
+  </svg>
+)
+
+const MegaphoneIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 10v4h4l6 4V6L8 10zM16 9a3 3 0 0 1 0 6" />
+  </svg>
+)
+
 function App() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState(ALL_CATEGORIES)
@@ -81,34 +101,26 @@ function App() {
       <header className={`site-header${menuOpen ? ' menu-open' : ''}`}>
         <div className="shell header-inner">
           <a className="brand" href="#top" aria-label="קבוצת השחר החדש — דף הבית">
-            <span className="brand-mark" aria-hidden="true">
-              N
-            </span>
+            <SunIcon />
             <span>
               <strong>קבוצת השחר החדש</strong>
-              <small>NEW DAWN GROUP</small>
+              <small>NDGS GROUP</small>
             </span>
           </a>
           <nav id="site-nav" aria-label="ניווט ראשי">
-            <a href="#recruitment" onClick={() => setMenuOpen(false)}>
-              השמה
-            </a>
-            <a href="#it" onClick={() => setMenuOpen(false)}>
-              פתרונות מחשוב
-            </a>
-            <a href="#why-us" onClick={() => setMenuOpen(false)}>
-              אודות
+            <a className="nav-active" href="#top" onClick={() => setMenuOpen(false)}>
+              בית
             </a>
             <a href="#jobs" onClick={() => setMenuOpen(false)}>
-              משרות
+              משרות חמות
             </a>
-            <a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>
-              דברו איתנו
+            <a href="#recruitment" onClick={() => setMenuOpen(false)}>
+              למעסיקים
+            </a>
+            <a href="#contact" onClick={() => setMenuOpen(false)}>
+              צור קשר
             </a>
           </nav>
-          <a className="button button-small button-outline header-cta" href="#contact">
-            דברו איתנו
-          </a>
           <button
             className="menu-toggle"
             type="button"
@@ -126,49 +138,40 @@ function App() {
 
       <main id="main">
         <section className="hero" id="top">
-          <div className="hero-grid shell">
+          <div className="hero-orb" aria-hidden="true" />
+          <div className="hero-shell shell">
             <div className="hero-copy">
-              <p className="eyebrow">אנשים. טכנולוגיה. תוצאות.</p>
-              <h1>
-                מחברים בין האנשים הנכונים
-                <span>לפתרונות שעובדים.</span>
-              </h1>
+              <h1>מצא את הג&apos;וב שמאיר לך את היום!</h1>
               <p className="hero-lead">
-                גיוס והשמה מדויקים לצד שירותי מחשוב לעסקים — עם ניסיון,
-                היכרות עמוקה וליווי אישי לאורך כל הדרך.
+                הזדמנויות חמות. התאמה אישית. הצלחה מובטחת.
               </p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#jobs">
-                  למשרות הפתוחות <ArrowIcon />
+                <a className="button button-gold" href="#jobs">
+                  חפש משרות
                 </a>
-                <a className="button button-quiet" href="#it">
-                  לפתרונות מחשוב
+                <a className="button button-burgundy" href="#recruitment">
+                  גלה טאלנטים
                 </a>
               </div>
-              <p className="hero-note">
-                <span>20+</span> שנות ניסיון בגיוס, השמה ומערכות מידע
-              </p>
             </div>
 
-            <div className="hero-art" aria-hidden="true">
-              <div className="art-orbit orbit-one" />
-              <div className="art-orbit orbit-two" />
-              <div className="art-core">
-                <span>ND</span>
-                <small>GROUP</small>
-              </div>
-              <div className="art-label label-people">
-                <span>01</span>
-                אנשים
-              </div>
-              <div className="art-label label-tech">
-                <span>02</span>
-                טכנולוגיה
-              </div>
-              <div className="art-label label-growth">
-                <span>03</span>
-                צמיחה
-              </div>
+            <div className="hero-cards">
+              <a className="hero-card" href="#jobs">
+                <SearchIcon />
+                <span>משרות אחרונות</span>
+              </a>
+              <a className="hero-card" href="#jobs">
+                <CalendarIcon />
+                <span>משרות חמות</span>
+              </a>
+              <a className="hero-card" href="#why-us">
+                <MegaphoneIcon />
+                <span>מה חדש ב-NDGS</span>
+              </a>
+              <a className="hero-card hero-card-featured" href="#why-us">
+                <MegaphoneIcon />
+                <span>מה חדש ב-NDGS</span>
+              </a>
             </div>
           </div>
         </section>
@@ -451,17 +454,24 @@ function App() {
 
       <footer>
         <div className="shell footer-inner">
-          <a className="brand brand-footer" href="#top">
-            <span className="brand-mark" aria-hidden="true">
-              N
-            </span>
-            <span>
-              <strong>קבוצת השחר החדש</strong>
-              <small>NEW DAWN GROUP</small>
-            </span>
-          </a>
-          <p>© {new Date().getFullYear()} קבוצת השחר החדש. כל הזכויות שמורות.</p>
-          <a href="#top">חזרה למעלה ↑</a>
+          <div className="footer-social" aria-label="רשתות חברתיות">
+            <a href="#contact" aria-label="Facebook">
+              f
+            </a>
+            <a href="#contact" aria-label="X">
+              x
+            </a>
+            <a href="#contact" aria-label="Instagram">
+              ig
+            </a>
+          </div>
+          <nav className="footer-nav" aria-label="ניווט תחתון">
+            <a href="#top">בית</a>
+            <a href="#jobs">משרות חמות</a>
+            <a href="#recruitment">למעסיקים</a>
+            <a href="#contact">צור קשר</a>
+          </nav>
+          <p>© {new Date().getFullYear()} NDGS Group</p>
         </div>
       </footer>
     </>
